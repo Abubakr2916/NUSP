@@ -1,4 +1,4 @@
-# NUSP — Milestone 2: Software Requirements Specification
+# NUSP - Milestone 2: Software Requirements Specification
 
 ## Project Overview
 
