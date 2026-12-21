@@ -1,6 +1,6 @@
 # NUSP - Milestone 2: Software Requirements Specification
 
-## Project Overview
+## Project Overview 
 
 NUSP (Namal University Societies Platform) is a web-based platform proposed to centralize the information, activities, and management of societies at Namal University, Mianwali.
 
