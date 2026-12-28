@@ -12,13 +12,6 @@ NUSP is a proposed web platform for centralizing information about Namal Univers
 * **UI/UX Design:** Figma
 * **Version Control and Collaboration:** Git and GitHub
 
-## Contributors
-
-* Abubakar — NUM-BSCS-2025-28
-* Sobia — NUM-BSCS-2025-54
-* Muhammad Zaviar Hashmi — NUM-BSCS-2025-43
-* Sania Fatima — NUM-BSCS-2025-51
-
 ## Repository Organization
 
 * `Proposal/` — project proposal and related documents
