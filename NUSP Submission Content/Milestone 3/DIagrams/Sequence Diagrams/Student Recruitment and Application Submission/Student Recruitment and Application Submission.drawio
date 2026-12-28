@@ -1,0 +1,837 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="_NHoN2cLYIh8ZzVqgOZw">
+    <mxGraphModel dx="2080" dy="921" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;sequenceDiagram\n    autonumber\n    participant Student\n    participant Frontend as Web Browser\n    participant AppCtrl as Application Controller\n    participant RecruitmentService as Recruitment Service\n    participant Database as MySQL\n\n    Student-&gt;&gt;Frontend: Opens recruitment application page\n    Frontend-&gt;&gt;RecruitmentService: Request available recruitment windows\n    RecruitmentService-&gt;&gt;Database: Retrieve active recruitment information\n    Database--&gt;&gt;RecruitmentService: Return available societies and recruitment status\n    RecruitmentService--&gt;&gt;Frontend: Return available societies\n    Frontend--&gt;&gt;Student: Display societies accepting applications\n\n    Student-&gt;&gt;Frontend: Selects society preferences and desired body tier\n    Student-&gt;&gt;Frontend: Enters application information\n    Student-&gt;&gt;Frontend: Uploads profile photograph\n    Frontend-&gt;&gt;AppCtrl: Submit application\n    AppCtrl-&gt;&gt;AppCtrl: Verify authenticated student\n    AppCtrl-&gt;&gt;RecruitmentService: Check for existing application in current cycle\n    alt Duplicate application\n        RecruitmentService--&gt;&gt;AppCtrl: Application already exists\n        AppCtrl--&gt;&gt;Frontend: Display error message\n        Frontend--&gt;&gt;Student: Show duplicate application error\n    else Previously rejected applicant\n        RecruitmentService--&gt;&gt;AppCtrl: Applicant permanently blocked\n        AppCtrl--&gt;&gt;Frontend: Display permanent block message\n        Frontend--&gt;&gt;Student: Show permanent block error\n    else Recruitment window closed\n        RecruitmentService--&gt;&gt;AppCtrl: Recruitment window closed\n        AppCtrl--&gt;&gt;Frontend: Display closed recruitment message\n        Frontend--&gt;&gt;Student: Show closed recruitment error\n    else Ineligible academic-year/body-tier combination\n        RecruitmentService--&gt;&gt;AppCtrl: Ineligible academic-year/body-tier\n        AppCtrl--&gt;&gt;Frontend: Display eligibility error message\n        Frontend--&gt;&gt;Student: Show eligibility error\n    else Missing required fields\n        AppCtrl--&gt;&gt;Frontend: Display missing fields error\n        Frontend--&gt;&gt;Student: Show missing fields error\n    else Invalid or oversized photograph\n        AppCtrl--&gt;&gt;Frontend: Display photograph error\n        Frontend--&gt;&gt;Student: Show photograph error\n    else Duplicate society preferences\n        AppCtrl--&gt;&gt;Frontend: Display duplicate preferences error\n        Frontend--&gt;&gt;Student: Show duplicate preferences error\n    else Invalid preference selection\n        AppCtrl--&gt;&gt;Frontend: Display invalid preference error\n        Frontend--&gt;&gt;Student: Show invalid preference error\n    else Database validation or storage failure\n        RecruitmentService--&gt;&gt;AppCtrl: Database error\n        AppCtrl--&gt;&gt;Frontend: Display database error message\n        Frontend--&gt;&gt;Student: Show database error\n    else Valid application\n        AppCtrl-&gt;&gt;RecruitmentService: Validate academic-year eligibility\n        alt Year 1\n            RecruitmentService--&gt;&gt;AppCtrl: Eligible for General Body\n        alt Years 2-3\n            RecruitmentService--&gt;&gt;AppCtrl: Eligible for General Body or Executive Body\n        alt Year 4\n            RecruitmentService--&gt;&gt;AppCtrl: Eligible for General Body or Core Body\n        end\n        AppCtrl-&gt;&gt;AppCtrl: Validate mandatory application fields\n        AppCtrl-&gt;&gt;AppCtrl: Validate preference rankings and distinct preferences\n        AppCtrl-&gt;&gt;AppCtrl: Validate uploaded photograph\n        AppCtrl-&gt;&gt;AppCtrl: Record server-side submission timestamp\n        AppCtrl-&gt;&gt;RecruitmentService: Save application and photograph information\n        RecruitmentService-&gt;&gt;Database: Store application data\n        Database--&gt;&gt;RecruitmentService: Confirm successful storage\n        RecruitmentService--&gt;&gt;AppCtrl: Confirm successful storage\n        AppCtrl--&gt;&gt;Frontend: Display application submission confirmation\n        Frontend--&gt;&gt;Student: Show application submission confirmation\n    end&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="aEKFWAh2Hdhw7tmGr1iQ-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Student" mermaidId="n:Student" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Student" id="aEKFWAh2Hdhw7tmGr1iQ-2">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="3195" width="150" x="30" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Web Browser" mermaidId="n:Frontend" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Web Browser" id="aEKFWAh2Hdhw7tmGr1iQ-3">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="3195" width="150" x="478" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Application Controller" mermaidId="n:AppCtrl" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Application Controller" id="aEKFWAh2Hdhw7tmGr1iQ-4">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="3195" width="180" x="866" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Recruitment Service" mermaidId="n:RecruitmentService" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Recruitment Service" id="aEKFWAh2Hdhw7tmGr1iQ-5">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="3195" width="166" x="1290" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="MySQL" mermaidId="n:Database" mermaidBaseStyle="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="MySQL" id="aEKFWAh2Hdhw7tmGr1iQ-6">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};lifelineDashed=0;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=12;lifelineColor=#28253D;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#28253D;size=73;lifelineMirror=1;fontFamily=Recursive;fontSize=16;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="3195" width="150" x="1748" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="alt" mermaidId="n:f0" mermaidBaseStyle="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;" mermaidBaseValue="alt" id="aEKFWAh2Hdhw7tmGr1iQ-7">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="2437" width="1778" x="75" y="695" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-8" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Duplicate application]" vertex="1">
+          <mxGeometry height="16" width="1724" x="54" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-9" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-10" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Previously rejected applicant]" vertex="1">
+          <mxGeometry height="16" width="1778" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-11" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="371" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-12" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Recruitment window closed]" vertex="1">
+          <mxGeometry height="16" width="1778" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-13" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-14" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Ineligible academic-year/body-tier combination]" vertex="1">
+          <mxGeometry height="16" width="1778" y="556" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-15" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="737" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-16" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Missing required fields]" vertex="1">
+          <mxGeometry height="16" width="1778" y="739" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-17" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="874" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-18" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Invalid or oversized photograph]" vertex="1">
+          <mxGeometry height="16" width="1778" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-19" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="1011" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-20" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Duplicate society preferences]" vertex="1">
+          <mxGeometry height="16" width="1778" y="1013" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-21" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="1148" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-22" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Invalid preference selection]" vertex="1">
+          <mxGeometry height="16" width="1778" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-23" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="1285" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-24" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Database validation or storage failure]" vertex="1">
+          <mxGeometry height="16" width="1778" y="1287" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-25" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="shape=line;dashed=1;fixDash=1;dashPattern=2 2;strokeColor=#28253D;" vertex="1">
+          <mxGeometry height="1" width="1778" y="1468" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-26" parent="aEKFWAh2Hdhw7tmGr1iQ-7" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Valid application]" vertex="1">
+          <mxGeometry height="16" width="1778" y="1470" as="geometry" />
+        </mxCell>
+        <UserObject label="alt" mermaidId="n:f1" mermaidBaseStyle="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;" mermaidBaseValue="alt" id="aEKFWAh2Hdhw7tmGr1iQ-27">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="873" width="1758" x="85" y="2249" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-28" parent="aEKFWAh2Hdhw7tmGr1iQ-27" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Year 1]" vertex="1">
+          <mxGeometry height="16" width="1704" x="54" y="2" as="geometry" />
+        </mxCell>
+        <UserObject label="alt" mermaidId="n:f2" mermaidBaseStyle="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;" mermaidBaseValue="alt" id="aEKFWAh2Hdhw7tmGr1iQ-29">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="772" width="1738" x="95" y="2340" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-30" parent="aEKFWAh2Hdhw7tmGr1iQ-29" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Years 2-3]" vertex="1">
+          <mxGeometry height="16" width="1684" x="54" y="2" as="geometry" />
+        </mxCell>
+        <UserObject label="alt" mermaidId="n:f3" mermaidBaseStyle="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;" mermaidBaseValue="alt" id="aEKFWAh2Hdhw7tmGr1iQ-31">
+          <mxCell parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="html=1;shape=umlFrame;dashed=1;fixDash=1;dashPattern=2 2;strokeWidth=2;pointerEvents=0;dropTarget=0;fillColor=#ffffff;strokeColor=#28253D;fontSize=16;align=center;verticalAlign=middle;fontFamily=Recursive;fontColor=#28253D;height=35;width=50;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="91" width="437" x="946" y="2431" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-32" parent="aEKFWAh2Hdhw7tmGr1iQ-31" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Recursive;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="[Year 4]" vertex="1">
+          <mxGeometry height="16" width="383" x="54" y="2" as="geometry" />
+        </mxCell>
+        <UserObject label="Opens recruitment application page" mermaidId="e:Student-&gt;Frontend#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Opens recruitment application page" id="aEKFWAh2Hdhw7tmGr1iQ-33">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-2" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="149" />
+              </Array>
+              <mxPoint x="105" y="149" as="sourcePoint" />
+              <mxPoint x="553" y="149" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-34" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="95" y="139" as="geometry" />
+        </mxCell>
+        <UserObject label="Request available recruitment windows" mermaidId="e:Frontend-&gt;RecruitmentService#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Request available recruitment windows" id="aEKFWAh2Hdhw7tmGr1iQ-35">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="963" y="195" />
+              </Array>
+              <mxPoint x="553" y="195" as="sourcePoint" />
+              <mxPoint x="1373" y="195" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-36" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="2" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="185" as="geometry" />
+        </mxCell>
+        <UserObject label="Retrieve active recruitment information" mermaidId="e:RecruitmentService-&gt;Database#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Retrieve active recruitment information" id="aEKFWAh2Hdhw7tmGr1iQ-37">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1598" y="241" />
+              </Array>
+              <mxPoint x="1373" y="241" as="sourcePoint" />
+              <mxPoint x="1823" y="241" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-38" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="3" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="231" as="geometry" />
+        </mxCell>
+        <UserObject label="Return available societies and recruitment status" mermaidId="e:Database-&gt;RecruitmentService#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Return available societies and recruitment status" id="aEKFWAh2Hdhw7tmGr1iQ-39">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-6" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1598" y="287" />
+              </Array>
+              <mxPoint x="1823" y="287" as="sourcePoint" />
+              <mxPoint x="1373" y="287" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-40" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="4" vertex="1">
+          <mxGeometry height="20" width="20" x="1813" y="277" as="geometry" />
+        </mxCell>
+        <UserObject label="Return available societies" mermaidId="e:RecruitmentService-&gt;Frontend#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Return available societies" id="aEKFWAh2Hdhw7tmGr1iQ-41">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="963" y="333" />
+              </Array>
+              <mxPoint x="1373" y="333" as="sourcePoint" />
+              <mxPoint x="553" y="333" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-42" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="5" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="323" as="geometry" />
+        </mxCell>
+        <UserObject label="Display societies accepting applications" mermaidId="e:Frontend-&gt;Student#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display societies accepting applications" id="aEKFWAh2Hdhw7tmGr1iQ-43">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="379" />
+              </Array>
+              <mxPoint x="553" y="379" as="sourcePoint" />
+              <mxPoint x="105" y="379" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-44" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="6" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="369" as="geometry" />
+        </mxCell>
+        <UserObject label="Selects society preferences and desired body tier" mermaidId="e:Student-&gt;Frontend#1" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Selects society preferences and desired body tier" id="aEKFWAh2Hdhw7tmGr1iQ-45">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-2" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="425" />
+              </Array>
+              <mxPoint x="105" y="425" as="sourcePoint" />
+              <mxPoint x="553" y="425" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-46" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="7" vertex="1">
+          <mxGeometry height="20" width="20" x="95" y="415" as="geometry" />
+        </mxCell>
+        <UserObject label="Enters application information" mermaidId="e:Student-&gt;Frontend#2" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Enters application information" id="aEKFWAh2Hdhw7tmGr1iQ-47">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-2" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="471" />
+              </Array>
+              <mxPoint x="105" y="471" as="sourcePoint" />
+              <mxPoint x="553" y="471" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-48" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="8" vertex="1">
+          <mxGeometry height="20" width="20" x="95" y="461" as="geometry" />
+        </mxCell>
+        <UserObject label="Uploads profile photograph" mermaidId="e:Student-&gt;Frontend#3" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Uploads profile photograph" id="aEKFWAh2Hdhw7tmGr1iQ-49">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-2" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="517" />
+              </Array>
+              <mxPoint x="105" y="517" as="sourcePoint" />
+              <mxPoint x="553" y="517" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-50" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="9" vertex="1">
+          <mxGeometry height="20" width="20" x="95" y="507" as="geometry" />
+        </mxCell>
+        <UserObject label="Submit application" mermaidId="e:Frontend-&gt;AppCtrl#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Submit application" id="aEKFWAh2Hdhw7tmGr1iQ-51">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="563" />
+              </Array>
+              <mxPoint x="553" y="563" as="sourcePoint" />
+              <mxPoint x="956" y="563" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-52" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="10" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="553" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:AppCtrl-&gt;AppCtrl#0" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="aEKFWAh2Hdhw7tmGr1iQ-53">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="991" y="609" />
+                <mxPoint x="995" y="621" />
+                <mxPoint x="991" y="633" />
+              </Array>
+              <mxPoint x="956" y="609" as="sourcePoint" />
+              <mxPoint x="956" y="633" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-54" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="Verify authenticated student" vertex="1">
+          <mxGeometry height="18" width="200" x="856" y="583" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-55" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="11" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="599" as="geometry" />
+        </mxCell>
+        <UserObject label="Check for existing application in current cycle" mermaidId="e:AppCtrl-&gt;RecruitmentService#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Check for existing application in current cycle" id="aEKFWAh2Hdhw7tmGr1iQ-56">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="685" />
+              </Array>
+              <mxPoint x="956" y="685" as="sourcePoint" />
+              <mxPoint x="1373" y="685" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-57" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="12" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="675" as="geometry" />
+        </mxCell>
+        <UserObject label="Application already exists" mermaidId="e:RecruitmentService-&gt;AppCtrl#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Application already exists" id="aEKFWAh2Hdhw7tmGr1iQ-58">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="776" />
+              </Array>
+              <mxPoint x="1373" y="776" as="sourcePoint" />
+              <mxPoint x="956" y="776" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-59" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="13" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="766" as="geometry" />
+        </mxCell>
+        <UserObject label="Display error message" mermaidId="e:AppCtrl-&gt;Frontend#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display error message" id="aEKFWAh2Hdhw7tmGr1iQ-60">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="822" />
+              </Array>
+              <mxPoint x="956" y="822" as="sourcePoint" />
+              <mxPoint x="553" y="822" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-61" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="14" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="812" as="geometry" />
+        </mxCell>
+        <UserObject label="Show duplicate application error" mermaidId="e:Frontend-&gt;Student#1" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show duplicate application error" id="aEKFWAh2Hdhw7tmGr1iQ-62">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="868" />
+              </Array>
+              <mxPoint x="553" y="868" as="sourcePoint" />
+              <mxPoint x="105" y="868" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-63" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="15" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="858" as="geometry" />
+        </mxCell>
+        <UserObject label="Applicant permanently blocked" mermaidId="e:RecruitmentService-&gt;AppCtrl#1" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Applicant permanently blocked" id="aEKFWAh2Hdhw7tmGr1iQ-64">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="959" />
+              </Array>
+              <mxPoint x="1373" y="959" as="sourcePoint" />
+              <mxPoint x="956" y="959" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-65" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="16" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="949" as="geometry" />
+        </mxCell>
+        <UserObject label="Display permanent block message" mermaidId="e:AppCtrl-&gt;Frontend#1" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display permanent block message" id="aEKFWAh2Hdhw7tmGr1iQ-66">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="1005" />
+              </Array>
+              <mxPoint x="956" y="1005" as="sourcePoint" />
+              <mxPoint x="553" y="1005" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-67" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="17" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="995" as="geometry" />
+        </mxCell>
+        <UserObject label="Show permanent block error" mermaidId="e:Frontend-&gt;Student#2" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show permanent block error" id="aEKFWAh2Hdhw7tmGr1iQ-68">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="1051" />
+              </Array>
+              <mxPoint x="553" y="1051" as="sourcePoint" />
+              <mxPoint x="105" y="1051" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-69" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="18" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="1041" as="geometry" />
+        </mxCell>
+        <UserObject label="Recruitment window closed" mermaidId="e:RecruitmentService-&gt;AppCtrl#2" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Recruitment window closed" id="aEKFWAh2Hdhw7tmGr1iQ-70">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="1142" />
+              </Array>
+              <mxPoint x="1373" y="1142" as="sourcePoint" />
+              <mxPoint x="956" y="1142" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-71" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="19" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="1132" as="geometry" />
+        </mxCell>
+        <UserObject label="Display closed recruitment message" mermaidId="e:AppCtrl-&gt;Frontend#2" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display closed recruitment message" id="aEKFWAh2Hdhw7tmGr1iQ-72">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="1188" />
+              </Array>
+              <mxPoint x="956" y="1188" as="sourcePoint" />
+              <mxPoint x="553" y="1188" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-73" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="20" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="1178" as="geometry" />
+        </mxCell>
+        <UserObject label="Show closed recruitment error" mermaidId="e:Frontend-&gt;Student#3" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show closed recruitment error" id="aEKFWAh2Hdhw7tmGr1iQ-74">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="1234" />
+              </Array>
+              <mxPoint x="553" y="1234" as="sourcePoint" />
+              <mxPoint x="105" y="1234" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-75" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="21" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="1224" as="geometry" />
+        </mxCell>
+        <UserObject label="Ineligible academic-year/body-tier" mermaidId="e:RecruitmentService-&gt;AppCtrl#3" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Ineligible academic-year/body-tier" id="aEKFWAh2Hdhw7tmGr1iQ-76">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="1325" />
+              </Array>
+              <mxPoint x="1373" y="1325" as="sourcePoint" />
+              <mxPoint x="956" y="1325" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-77" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="22" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="1315" as="geometry" />
+        </mxCell>
+        <UserObject label="Display eligibility error message" mermaidId="e:AppCtrl-&gt;Frontend#3" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display eligibility error message" id="aEKFWAh2Hdhw7tmGr1iQ-78">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="1371" />
+              </Array>
+              <mxPoint x="956" y="1371" as="sourcePoint" />
+              <mxPoint x="553" y="1371" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-79" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="23" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="1361" as="geometry" />
+        </mxCell>
+        <UserObject label="Show eligibility error" mermaidId="e:Frontend-&gt;Student#4" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show eligibility error" id="aEKFWAh2Hdhw7tmGr1iQ-80">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="1417" />
+              </Array>
+              <mxPoint x="553" y="1417" as="sourcePoint" />
+              <mxPoint x="105" y="1417" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-81" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="24" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="1407" as="geometry" />
+        </mxCell>
+        <UserObject label="Display missing fields error" mermaidId="e:AppCtrl-&gt;Frontend#4" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display missing fields error" id="aEKFWAh2Hdhw7tmGr1iQ-82">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="1508" />
+              </Array>
+              <mxPoint x="956" y="1508" as="sourcePoint" />
+              <mxPoint x="553" y="1508" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-83" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="25" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="1498" as="geometry" />
+        </mxCell>
+        <UserObject label="Show missing fields error" mermaidId="e:Frontend-&gt;Student#5" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show missing fields error" id="aEKFWAh2Hdhw7tmGr1iQ-84">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="1554" />
+              </Array>
+              <mxPoint x="553" y="1554" as="sourcePoint" />
+              <mxPoint x="105" y="1554" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-85" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="26" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="1544" as="geometry" />
+        </mxCell>
+        <UserObject label="Display photograph error" mermaidId="e:AppCtrl-&gt;Frontend#5" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display photograph error" id="aEKFWAh2Hdhw7tmGr1iQ-86">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="1645" />
+              </Array>
+              <mxPoint x="956" y="1645" as="sourcePoint" />
+              <mxPoint x="553" y="1645" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-87" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="27" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="1635" as="geometry" />
+        </mxCell>
+        <UserObject label="Show photograph error" mermaidId="e:Frontend-&gt;Student#6" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show photograph error" id="aEKFWAh2Hdhw7tmGr1iQ-88">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="1691" />
+              </Array>
+              <mxPoint x="553" y="1691" as="sourcePoint" />
+              <mxPoint x="105" y="1691" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-89" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="28" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="1681" as="geometry" />
+        </mxCell>
+        <UserObject label="Display duplicate preferences error" mermaidId="e:AppCtrl-&gt;Frontend#6" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display duplicate preferences error" id="aEKFWAh2Hdhw7tmGr1iQ-90">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="1782" />
+              </Array>
+              <mxPoint x="956" y="1782" as="sourcePoint" />
+              <mxPoint x="553" y="1782" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-91" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="29" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="1772" as="geometry" />
+        </mxCell>
+        <UserObject label="Show duplicate preferences error" mermaidId="e:Frontend-&gt;Student#7" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show duplicate preferences error" id="aEKFWAh2Hdhw7tmGr1iQ-92">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="1828" />
+              </Array>
+              <mxPoint x="553" y="1828" as="sourcePoint" />
+              <mxPoint x="105" y="1828" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-93" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="30" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="1818" as="geometry" />
+        </mxCell>
+        <UserObject label="Display invalid preference error" mermaidId="e:AppCtrl-&gt;Frontend#7" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display invalid preference error" id="aEKFWAh2Hdhw7tmGr1iQ-94">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="1919" />
+              </Array>
+              <mxPoint x="956" y="1919" as="sourcePoint" />
+              <mxPoint x="553" y="1919" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-95" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="31" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="1909" as="geometry" />
+        </mxCell>
+        <UserObject label="Show invalid preference error" mermaidId="e:Frontend-&gt;Student#8" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show invalid preference error" id="aEKFWAh2Hdhw7tmGr1iQ-96">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="1965" />
+              </Array>
+              <mxPoint x="553" y="1965" as="sourcePoint" />
+              <mxPoint x="105" y="1965" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-97" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="32" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="1955" as="geometry" />
+        </mxCell>
+        <UserObject label="Database error" mermaidId="e:RecruitmentService-&gt;AppCtrl#4" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Database error" id="aEKFWAh2Hdhw7tmGr1iQ-98">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="2056" />
+              </Array>
+              <mxPoint x="1373" y="2056" as="sourcePoint" />
+              <mxPoint x="956" y="2056" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-99" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="33" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="2046" as="geometry" />
+        </mxCell>
+        <UserObject label="Display database error message" mermaidId="e:AppCtrl-&gt;Frontend#8" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display database error message" id="aEKFWAh2Hdhw7tmGr1iQ-100">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="2102" />
+              </Array>
+              <mxPoint x="956" y="2102" as="sourcePoint" />
+              <mxPoint x="553" y="2102" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-101" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="34" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="2092" as="geometry" />
+        </mxCell>
+        <UserObject label="Show database error" mermaidId="e:Frontend-&gt;Student#9" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show database error" id="aEKFWAh2Hdhw7tmGr1iQ-102">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="2148" />
+              </Array>
+              <mxPoint x="553" y="2148" as="sourcePoint" />
+              <mxPoint x="105" y="2148" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-103" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="35" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="2138" as="geometry" />
+        </mxCell>
+        <UserObject label="Validate academic-year eligibility" mermaidId="e:AppCtrl-&gt;RecruitmentService#1" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Validate academic-year eligibility" id="aEKFWAh2Hdhw7tmGr1iQ-104">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="2239" />
+              </Array>
+              <mxPoint x="956" y="2239" as="sourcePoint" />
+              <mxPoint x="1373" y="2239" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-105" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="36" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="2229" as="geometry" />
+        </mxCell>
+        <UserObject label="Eligible for General Body" mermaidId="e:RecruitmentService-&gt;AppCtrl#5" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Eligible for General Body" id="aEKFWAh2Hdhw7tmGr1iQ-106">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="2330" />
+              </Array>
+              <mxPoint x="1373" y="2330" as="sourcePoint" />
+              <mxPoint x="956" y="2330" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-107" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="37" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="2320" as="geometry" />
+        </mxCell>
+        <UserObject label="Eligible for General Body or Executive Body" mermaidId="e:RecruitmentService-&gt;AppCtrl#6" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Eligible for General Body or Executive Body" id="aEKFWAh2Hdhw7tmGr1iQ-108">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="2421" />
+              </Array>
+              <mxPoint x="1373" y="2421" as="sourcePoint" />
+              <mxPoint x="956" y="2421" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-109" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="38" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="2411" as="geometry" />
+        </mxCell>
+        <UserObject label="Eligible for General Body or Core Body" mermaidId="e:RecruitmentService-&gt;AppCtrl#7" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Eligible for General Body or Core Body" id="aEKFWAh2Hdhw7tmGr1iQ-110">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="2512" />
+              </Array>
+              <mxPoint x="1373" y="2512" as="sourcePoint" />
+              <mxPoint x="956" y="2512" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-111" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="39" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="2502" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:AppCtrl-&gt;AppCtrl#1" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="aEKFWAh2Hdhw7tmGr1iQ-112">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="991" y="2568" />
+                <mxPoint x="995" y="2580" />
+                <mxPoint x="991" y="2592" />
+              </Array>
+              <mxPoint x="956" y="2568" as="sourcePoint" />
+              <mxPoint x="956" y="2592" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-113" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="Validate mandatory application fields" vertex="1">
+          <mxGeometry height="18" width="200" x="856" y="2542" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-114" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="40" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="2558" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:AppCtrl-&gt;AppCtrl#2" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="aEKFWAh2Hdhw7tmGr1iQ-115">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="991" y="2644" />
+                <mxPoint x="995" y="2656" />
+                <mxPoint x="991" y="2668" />
+              </Array>
+              <mxPoint x="956" y="2644" as="sourcePoint" />
+              <mxPoint x="956" y="2668" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-116" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="Validate preference rankings and distinct preferences" vertex="1">
+          <mxGeometry height="18" width="200" x="856" y="2618" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-117" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="41" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="2634" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:AppCtrl-&gt;AppCtrl#3" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="aEKFWAh2Hdhw7tmGr1iQ-118">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="991" y="2720" />
+                <mxPoint x="995" y="2732" />
+                <mxPoint x="991" y="2744" />
+              </Array>
+              <mxPoint x="956" y="2720" as="sourcePoint" />
+              <mxPoint x="956" y="2744" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-119" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="Validate uploaded photograph" vertex="1">
+          <mxGeometry height="18" width="200" x="856" y="2694" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-120" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="42" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="2710" as="geometry" />
+        </mxCell>
+        <UserObject label="" mermaidId="e:AppCtrl-&gt;AppCtrl#4" mermaidBaseStyle="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="" id="aEKFWAh2Hdhw7tmGr1iQ-121">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=1;endArrow=block;endSize=9;verticalAlign=bottom;align=center;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="991" y="2796" />
+                <mxPoint x="995" y="2808" />
+                <mxPoint x="991" y="2820" />
+              </Array>
+              <mxPoint x="956" y="2796" as="sourcePoint" />
+              <mxPoint x="956" y="2820" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-122" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Recursive;fontSize=16;fontColor=#28253D;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="Record server-side submission timestamp" vertex="1">
+          <mxGeometry height="18" width="200" x="856" y="2770" as="geometry" />
+        </mxCell>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-123" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="43" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="2786" as="geometry" />
+        </mxCell>
+        <UserObject label="Save application and photograph information" mermaidId="e:AppCtrl-&gt;RecruitmentService#2" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Save application and photograph information" id="aEKFWAh2Hdhw7tmGr1iQ-124">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="2872" />
+              </Array>
+              <mxPoint x="956" y="2872" as="sourcePoint" />
+              <mxPoint x="1373" y="2872" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-125" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="44" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="2862" as="geometry" />
+        </mxCell>
+        <UserObject label="Store application data" mermaidId="e:RecruitmentService-&gt;Database#1" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Store application data" id="aEKFWAh2Hdhw7tmGr1iQ-126">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1598" y="2918" />
+              </Array>
+              <mxPoint x="1373" y="2918" as="sourcePoint" />
+              <mxPoint x="1823" y="2918" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-127" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="45" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="2908" as="geometry" />
+        </mxCell>
+        <UserObject label="Confirm successful storage" mermaidId="e:Database-&gt;RecruitmentService#1" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Confirm successful storage" id="aEKFWAh2Hdhw7tmGr1iQ-128">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-6" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1598" y="2964" />
+              </Array>
+              <mxPoint x="1823" y="2964" as="sourcePoint" />
+              <mxPoint x="1373" y="2964" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-129" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="46" vertex="1">
+          <mxGeometry height="20" width="20" x="1813" y="2954" as="geometry" />
+        </mxCell>
+        <UserObject label="Confirm successful storage" mermaidId="e:RecruitmentService-&gt;AppCtrl#8" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Confirm successful storage" id="aEKFWAh2Hdhw7tmGr1iQ-130">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-5" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1165" y="3010" />
+              </Array>
+              <mxPoint x="1373" y="3010" as="sourcePoint" />
+              <mxPoint x="956" y="3010" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-131" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="47" vertex="1">
+          <mxGeometry height="20" width="20" x="1363" y="3000" as="geometry" />
+        </mxCell>
+        <UserObject label="Display application submission confirmation" mermaidId="e:AppCtrl-&gt;Frontend#9" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Display application submission confirmation" id="aEKFWAh2Hdhw7tmGr1iQ-132">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-4" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="755" y="3056" />
+              </Array>
+              <mxPoint x="956" y="3056" as="sourcePoint" />
+              <mxPoint x="553" y="3056" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-133" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="48" vertex="1">
+          <mxGeometry height="20" width="20" x="946" y="3046" as="geometry" />
+        </mxCell>
+        <UserObject label="Show application submission confirmation" mermaidId="e:Frontend-&gt;Student#10" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;" mermaidBaseValue="Show application submission confirmation" id="aEKFWAh2Hdhw7tmGr1iQ-134">
+          <mxCell edge="1" parent="aEKFWAh2Hdhw7tmGr1iQ-1" source="aEKFWAh2Hdhw7tmGr1iQ-3" style="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;spacingBottom=2;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="aEKFWAh2Hdhw7tmGr1iQ-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="329" y="3102" />
+              </Array>
+              <mxPoint x="553" y="3102" as="sourcePoint" />
+              <mxPoint x="105" y="3102" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="aEKFWAh2Hdhw7tmGr1iQ-135" parent="aEKFWAh2Hdhw7tmGr1iQ-1" style="ellipse;aspect=fixed;fillColor=#28253D;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=12;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="49" vertex="1">
+          <mxGeometry height="20" width="20" x="543" y="3092" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
