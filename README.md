@@ -15,8 +15,9 @@ NUSP is a proposed web platform for centralizing information about Namal Univers
 ## Repository Organization
 
 * `Proposal/` — project proposal and related documents
-* `Milestone 1/` — files submitted for Milestone 1
-* `Milestone 2/` — files submitted for Milestone 2
+* `Milestone 1/` — Proposal
+* `Milestone 2/` — Software Requirement Specification Document
+* `Milestone 3/` — System Diagrams and Prototype
 * `Meeting Minutes/` — records of project meetings
 
 ## Course
